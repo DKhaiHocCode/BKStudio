@@ -2,7 +2,7 @@
 # Runtime is glibc Ubuntu, not Alpine/distroless: webp-imageio bundles a glibc-only libwebp (ADR/T-013 note).
 
 # Temurin 25.0.5+8 JDK on Ubuntu 24.04 (noble). Digest = multi-arch index, pinned 2026-11-15.
-FROM eclipse-temurin:25-jdk-noble@sha256:80f67fb3d6f76e2d817d98a4cc2a9cf05f054d4e6adc5e2144bde671d722e63f AS build
+FROM eclipse-temurin:25-jdk-noble@sha256:4ddc1a8bdaf283421df5487411aff10b797ccf1e06a339041005114c8f489b5c AS build
 # mvnw needs unzip, otherwise it switches to the .tar.gz and the pinned distributionSha256Sum no longer matches.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends unzip \
@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/root/.m2 \
     && cp target/bkstudio-backend-*.jar /src/app.jar
 
 # Temurin 25.0.5+8 JRE on Ubuntu 24.04 (noble).
-FROM eclipse-temurin:25-jre-noble@sha256:e3b6f7887a50f20d8f07abf279d8a81a5953fb398a9555bd9edd56b9bd15968c
+FROM eclipse-temurin:25-jre-noble@sha256:f3dd0838e69b881cc382237d5901e74ae3705b1056ad964b2e0e523b174fef99
 RUN useradd --system --uid 10001 --user-group --no-create-home --shell /usr/sbin/nologin app
 WORKDIR /app
 COPY --from=build /src/app.jar /app/app.jar
