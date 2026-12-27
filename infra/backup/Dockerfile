@@ -1,7 +1,7 @@
 # Backup / restore tools (T-044). Same base image and digest as the postgres service in infra/docker-compose.yml, so
 # pg_dump/pg_restore always match the server major version (16). The image already ships gpg and tzdata; curl does the
 # S3 (SigV4) upload/download, so no AWS CLI is needed.
-FROM postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+FROM postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
 
 # Debian drops old package versions from its mirrors, so an exact pin would break rebuilds; the base digest pins the rest.
 # hadolint ignore=DL3008
