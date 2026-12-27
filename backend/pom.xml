@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.2.0</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.bkstudio</groupId>
@@ -15,7 +15,7 @@
 	<description>BKStudio backend (modular monolith)</description>
 	<properties>
 		<java.version>25</java.version>
-		<awssdk.version>2.59.10</awssdk.version>
+		<awssdk.version>2.61.7</awssdk.version>
 		<!-- Required by Spring Security's Argon2PasswordEncoder (not pulled in transitively). 1.86 = Maven Central 2026-09-11. -->
 		<bouncycastle.version>1.87</bouncycastle.version>
 		<!-- Java 25 warns about native access (libwebp via JNI) unless allowed; used by run, surefire and failsafe. -->
